@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class Teacher extends Model
+{
+    use HasFactory;
+    protected $table = 'tbl_teachers';
+    protected $fillable = [
+        'user_id',
+        'subject_id',
+        'name',
+        'employee_number',
+        'gender',
+        'photo',
+        'archived'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function subject()
+    {
+        return $this->belongsTo(Subject::class, 'subject_id');
+    }
+}
